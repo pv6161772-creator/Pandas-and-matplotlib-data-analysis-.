@@ -1,0 +1,114 @@
+# Install required libraries
+pip install pandas
+pip install matplotlib
+
+# Import libraries
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load dataset
+df = pd.read_csv(r'c:\Users\Shiva\Downloads\mahindra_sales (1).csv')
+
+# Preview data
+print("---- Preview of Data ----")
+print(df.head())
+
+# Data info
+print("\n---- Data Info ----")
+print(df.info())
+
+# Highest and lowest price
+print("Highest Price:", df['Price'].max())
+print("Lowest Price:", df['Price'].min())
+
+# Vehicle model counts
+print(df['Vehicle_Model'].value_counts())
+
+# Total records
+print("Total Records:", len(df))
+
+# Data types
+print(df.dtypes)
+
+# Gender distribution
+print(df['Gender'].value_counts())
+
+# Most sold model
+print("Most Sold Model:", df['Vehicle_Model'].mode()[0])
+
+# Average age by vehicle model
+print(df.groupby('Vehicle_Model')['Age'].mean())
+
+# Top 5 highest-priced vehicles
+print(df.sort_values(by='Price', ascending=False).head(5))
+
+# Payment mode counts
+print(df['Payment_Mode'].value_counts())
+
+# Total price by dealer
+print(df.groupby('Dealer_Name')['Price'].sum())
+
+# Average price by model
+print(df.groupby('Vehicle_Model')['Price'].mean())
+
+# Visualization 1: Vehicles sold per model
+model_counts = df['Vehicle_Model'].value_counts()
+plt.figure(figsize=(8,5))
+model_counts.plot(kind='bar', color='skyblue', edgecolor='black')
+plt.title("Q1: Number of Vehicles Sold per Model")
+plt.xlabel("Vehicle Model")
+plt.ylabel("Number of Sales")
+plt.xticks(rotation=45)
+plt.grid(axis='y', linestyle='--', alpha=0.7)
+plt.show()
+
+# Visualization 2: Sales distribution by gender
+gender_counts = df["Gender"].value_counts()
+print("Sales Distribution by Gender")
+print(gender_counts)
+
+plt.figure(figsize=(5,5))
+gender_counts.plot(kind='pie', autopct='%1.1f%%', startangle=90, 
+                   colors=['#ff9999','#66b3ff'])
+plt.title("Q2: Sales Distribution by Gender")
+plt.ylabel("")
+plt.show()
+
+# Visualization 3: Average price by vehicle model
+avg_price = df.groupby("Vehicle_Model")["Price"].mean().sort_values(ascending=False)
+print("Average Vehicle Price by Model (₹)")
+print(avg_price)
+
+plt.figure(figsize=(8,5))
+avg_price.plot(kind='bar', color='lightgreen', edgecolor='black')
+plt.title("Q3: Average Vehicle Price by Model")
+plt.xlabel("Vehicle Model")
+plt.ylabel("Average Price (₹)")
+plt.xticks(rotation=45)
+plt.show()
+
+# Visualization 4: Number of sales by payment mode
+payment_counts = df["Payment_Mode"].value_counts()
+print("Number of Sales by Payment Mode")
+print(payment_counts)
+
+plt.figure(figsize=(8,5))
+payment_counts.plot(kind='bar', color='orange', edgecolor='black')
+plt.title("Number of Sales by Payment Mode")
+plt.xlabel("Payment Mode")
+plt.ylabel("Count")
+plt.xticks(rotation=45)
+plt.show()
+
+# Visualization 5: Top 10 cities by total sales
+city_sales = df.groupby("City")["Price"].sum().sort_values(ascending=False).head(10)
+print("\nQ5: Top 10 Cities by Total Sales (₹)")
+print(city_sales)
+
+plt.figure(figsize=(8,5))
+city_sales.plot(kind='barh', color='violet', edgecolor='black')
+plt.title("Top 10 Cities by Total Sales")
+plt.xlabel("Total Sales (₹)")
+plt.ylabel("City")
+plt.gca().invert_yaxis()  # Highest at top
+plt.show()
